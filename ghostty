@@ -20,7 +20,7 @@ initial-window=false
 macos-hidden=always
 
 # https://github.com/ghostty-org/ghostty/discussions/3610
-keybind = global:cmd+grave_accent=toggle_quick_terminal
+keybind = global:ctrl+shift+backquote=toggle_quick_terminal
 quick-terminal-position = center
 
 clipboard-trim-trailing-spaces
