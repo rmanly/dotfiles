@@ -4,8 +4,10 @@
 # ~/.yt-dlp/config
 # ~/.yt-dlp/config.txt
 
--f "bv*[ext=mp4]+ba[ext=m4a]/HD/hd/b[ext=mp4]/bv*+ba/b"
--S vcodec:h264,res,acodec:m4a
+# Best separate streams first; keep extractor-specific HD/hd as the last fallback.
+-f "bv+ba/b/HD/hd"
+-S "res,vcodec:av1,acodec:aac,abr"
+--merge-output-format mp4/mkv
 --embed-thumbnail
 --embed-chapters
 --output-na-placeholder ""
