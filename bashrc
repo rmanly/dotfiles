@@ -91,3 +91,9 @@ unset _dotfiles_bash_dir _dotfiles_bash_link _dotfiles_bash_source
 export PATH="$PATH:/Users/ryan/.lmstudio/bin"
 # End of LM Studio CLI section
 
+
+# Antigravity CLI and other user-installed commands
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac

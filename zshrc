@@ -12,6 +12,8 @@ SAVEHIST=10000
 setopt always_to_end auto_cd auto_pushd brace_ccl complete_in_word correct extended_history hist_expire_dups_first hist_find_no_dups hist_ignore_space hist_reduce_blanks hist_save_no_dups hist_verify numeric_glob_sort pushd_ignore_dups share_history
 unsetopt beep
 
+# Grok CLI completions, when installed
+[[ -d "$HOME/.grok/completions/zsh" ]] && fpath=("$HOME/.grok/completions/zsh" $fpath)
 autoload -Uz compinit && compinit
 autoload -Uz colors && colors
 
@@ -122,7 +124,10 @@ bindkey '^?' backward-delete-char
 # Path
 # ----------------------------------------------------------------------
 
-export PATH="$HOME/Library/Python/3.15/bin:$PATH:$HOME/.local/bin"
+export PATH="$HOME/Library/Python/3.15/bin:$PATH"
+[[ -d "$HOME/.grok/bin" ]] && export PATH="$HOME/.grok/bin:$PATH"
+# Antigravity CLI and other user-installed commands
+export PATH="$HOME/.local/bin:$PATH"
 
 # Bun (required by gstack)
 export BUN_INSTALL="$HOME/.bun"
